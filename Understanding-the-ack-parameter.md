@@ -16,7 +16,7 @@ magic-home --bytes -A 15 pattern $IP seven_color_cross_fade 50
 
 The first command should turn your controller on. The second one will set it's color to red and the third one will display a color fade effect.
 If the command prints something like `Received: 30` followed by `success` you can be sure, that the controller has acknowledged your command.
-If, on the other hand, the controller reacts to the request (e.g. it turn on), but the command doesn't terminate and just hangs, you know, that the controller will not send an acknowledgement.
+If, on the other hand, the controller reacts to the request (e.g. it turn on), but you get an output like `Error: Command timed out`, you know that the controller will not send acknowledgements for this type of command.
 
 With this knowledge in hand you can now build your `ack` parameter:
 

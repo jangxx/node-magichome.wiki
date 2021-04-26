@@ -1,9 +1,9 @@
-The `ack` parameter of the `Control` constructor seems to be the cause of endless problems and confusion, which this wiki entry tries to finally solve at last.
+The `ack` parameter of the `Control` constructor seems to be the cause of endless problems and confusion which this wiki entry tries to finally solve for good.
 
 # Quick and easy solution
 
 If you don't want to read the full explanation and only want to know how to figure out what the `ack` parameter needs to be set to, this section is for you.
-Basically, you need to perform the following steps:
+Basically you need to perform the following steps:
 
 1. Get access to the `magic-home` CLI. Either install the library globally (`npm i -g magic-home`) or clone the repo and access it from there `node ./cli.js`).
 2. Run `magic-home discover` to find out the IP address of your controller or bulb if you don't know it already.
@@ -15,8 +15,8 @@ magic-home --bytes -A 15 pattern $IP seven_color_cross_fade 50
 ```
 
 The first command should turn your controller on. The second one will set it's color to red and the third one will display a color fade effect.
-If the command prints something like `Received: 30` followed by `success` you can be sure, that the controller has acknowledged your command.
-If, on the other hand, the controller reacts to the request (e.g. it turn on), but you get an output like `Error: Command timed out`, you know that the controller will not send acknowledgements for this type of command.
+If the command prints something like `Received: 30` followed by `success`, you can be sure that the controller has acknowledged your command.
+If, on the other hand, the controller reacts to the request (e.g. it turns on), but you get an output like `Error: Command timed out`, you know that the controller will not send acknowledgements for this type of command.
 
 With this knowledge in hand you can now build your `ack` parameter:
 
@@ -28,6 +28,9 @@ const ack = {
     custom_pattern: false, // set to true if the third command was acknowledged, otherwise set it to false 
 };
 ```
+
+If you want to save yourself the typing, you can also use the `Control.ackMask` function, which takes a bitmask with the lowest 4 bits corresponding to the four ack parameters.
+Calling `Control.ackMask(0b0011)` would result in the object `{power: true, color: true, pattern: false, custom_pattern: false}` for example.
 
 # Explanation
 
